@@ -252,7 +252,7 @@ const USAGE = __USAGE__;
 const LBL = [[/Burnmelt/gi,'연소 융해'],[/Burnvape/gi,'연소 증발'],[/Dendro Traveler/,'풀 여행자'],[/Hydro Traveler/,'물 여행자'],[/Pyro Traveler/,'불 여행자'],[/Limited Roster Alternatives?/i,'저보유 대안'],[/Freeze/g,'빙결'],[/Mono Cryo/g,'얼음 단일'],[/Mono Pyro/g,'불 단일'],[/Mono Geo/g,'바위 단일'],[/Reverse Melt/g,'역융해'],[/Forward Melt/g,'정융해'],[/Reverse Vaporize|Reverse Vape/g,'역증발'],[/Forward Vaporize|Forward Vape/g,'정증발'],
   [/Vapemelt/g,'증발·융해'],[/Vaporize/g,'증발'],[/Melt/g,'융해'],[/Overvape/g,'과증발'],[/Overloaded/g,'과부하'],[/Electro-Charged/g,'감전'],[/Lunar-Charged/g,'달 감전'],[/Lunar-Crystallized?/g,'달 결정화'],[/Lunar-Bloom/g,'달 개화'],[/Hyperbloom/g,'만개'],[/Quickbloom/g,'촉진 개화'],[/Burgeon/g,'발화'],[/Nilou Bloom/g,'니루 개화'],[/Bloom/g,'개화'],
   [/Aggravate/g,'촉진'],[/Quicken/g,'촉진'],[/Spread/g,'발산'],[/\bBurning\b|\bBurn\b/g,'연소'],[/Hypercarry/g,'하이퍼캐리'],[/On-Field\b/g,'필드'],[/Off-Field\b/g,'오프필드'],[/\bSupports?\b/g,'서포터'],[/\bDrivers?\b/g,'드라이버'],[/\bShielders?\b|\bShield\b/g,'보호막'],[/\bHealers?\b/g,'힐러'],[/Other Teams?|^Other$/g,'기타'],[/\s*(Teams?|Teambuilding)$/,''],[/ and | & /g,' · '],
-  [/Mono[- ](Anemo|Pyro|Hydro|Cryo|Electro|Geo|Dendro)\b/g,'$1 단일'],[/Double[- ]/g,'더블 '],[/Triple[- ]/g,'트리플 '],[/\bOverload\b/g,'과부하'],[/\bVape\b/g,'증발'],[/\bEnabler\b/g,'개시자'],[/Sustainless/g,'힐러 없는'],[/\bAnemo\b/g,'바람'],[/\bPyro\b/g,'불'],[/\bHydro\b/g,'물'],[/\bCryo\b/g,'얼음'],[/\bElectro\b/g,'번개'],[/\bGeo\b/g,'바위'],[/\bDendro\b/g,'풀'],[/(?<!-)\bSwirl\b/g,'확산'],[/Miscellaneous/g,'기타'],[/^Flex$/,'자유 편성'],[/\bNo-(\S+)/g,'$1 없는'],[/\bNon-(\S+)/g,'$1 외'],[/General\b/g,'범용']];
+  [/Mono[- ](Anemo|Pyro|Hydro|Cryo|Electro|Geo|Dendro)\b/g,'$1 단일'],[/Double[- ]/g,'더블 '],[/Triple[- ]/g,'트리플 '],[/\bOverload\b/g,'과부하'],[/\bVape\b/g,'증발'],[/\bEnabler\b/g,'개시자'],[/Sustainless/g,'힐러 없는'],[/\bAnemo\b/g,'바람'],[/\bPyro\b/g,'불'],[/\bHydro\b/g,'물'],[/\bCryo\b/g,'얼음'],[/\bElectro\b/g,'번개'],[/\bGeo\b/g,'바위'],[/\bDendro\b/g,'풀'],[/(?<!-)\bSwirl\b/g,'확산'],[/Miscellaneous/g,'기타'],[/\s*\bComps?\b/g,''],[/^Flex$/,'자유 편성'],[/\bNo-(\S+)/g,'$1 없는'],[/\bNon-(\S+)/g,'$1 외'],[/General\b/g,'범용']];
 const xlabel = l => LBL.reduce((t, [re, ko]) => t.replace(re, ko), l || '').trim();
 const xteams = id => (TEAMSX[id] || []).map(([label, ms]) => ({label, members: ms.map(m => {
   const [mid, note = '', alts = []] = Array.isArray(m) ? m : [m];
@@ -474,13 +474,13 @@ const ACT = {E:['원소전투 스킬','e'], tE:['원소전투 스킬 짧게','e'
 const actBadge = a => { const x = ACT[a] || [a, 'na']; return h('span', {class:'ab ' + x[1]}, x[0]); };
 // KQM 약식 사이클 표기 → 단계별 한국어
 const NAMEMAP = (() => { const m = {}; for (const c of CHARS){ m[c.id.toLowerCase()] = c.id; const w = c.id.split(' '); if (w.length > 1) w.forEach(x => { if (!m[x.toLowerCase()]) m[x.toLowerCase()] = c.id; }); }
-  Object.assign(m, {kazuha:'Kaedehara Kazuha', raiden:'Raiden Shogun', yae:'Yae Miko', kokomi:'Sangonomiya Kokomi', heizou:'Shikanoin Heizou', mizuki:'Yumemizuki Mizuki', childe:'Tartaglia', shinobu:'Kuki Shinobu', traveler:'Lumine', neuvilette:'Neuvillette', vodynitsa:'Vodyanitsa'}); return m; })();
+  Object.assign(m, {kazuha:'Kaedehara Kazuha', raiden:'Raiden Shogun', yae:'Yae Miko', kokomi:'Sangonomiya Kokomi', heizou:'Shikanoin Heizou', mizuki:'Yumemizuki Mizuki', childe:'Tartaglia', shinobu:'Kuki Shinobu', traveler:'Lumine', neuvilette:'Neuvillette', vodynitsa:'Vodyanitsa', ciltali:'Citlali'}); return m; })();
 const TRAV = {dendro:'풀', geo:'바위', cryo:'얼음', hydro:'물', pyro:'불', anemo:'바람', electro:'번개', cmc:'얼음', dmc:'풀', gmc:'바위', hmc:'물', pmc:'불', amc:'바람', emc:'번개'};
 const travKo = key => { const m = key.match(/^(\w+) traveler$/) || key.match(/^([cdghpae]mc)$/); return m && TRAV[m[1]] ? TRAV[m[1]] + ' 여행자' : null; };
 const SUP = '¹²³⁴⁵';
 const ACTKO = {E:'스킬', tE:'스킬 짧게', hE:'스킬 길게', shE:'스킬 살짝 길게', sQ:'폭발', Q:'폭발', C:'강공격', D:'대시', J:'점프', P:'낙하 공격', A:'조준 사격', W:'걷기', combo:'주력 콤보', spam:'연타'};
 function actsKo(str){
-  const out = []; let m; const re = /(\d+(?:-\d+)?)\[([^\]]*)\]|\(([^)]*)\)|(sh|t|h|s)?(E|Q)|N(\d+)|\b(combo|spam)\b|([CDJPAW])|(\/)|([¹²³⁴⁵])|(\d)/g;
+  const out = []; let m; if (/catch (?:her |his |their )?particles/i.test(str)) out.push({t:'원소 입자 받기'}); const re = /(\d+(?:-\d+)?)\[([^\]]*)\]|\(([^)]*)\)|(sh|t|h|s)?(E|Q)|N(\d+)|\b(combo|spam)\b|([CDJPAW])|(\/)|([¹²³⁴⁵])|(\d)/g;
   while ((m = re.exec(str))){
     if (m[1]) out.push({t:`(${actsKo(m[2]).map(x => x.t).join(' → ')}) ×${m[1].replace('-', '~')}`});
     else if (m[3] != null) actsKo(m[3]).forEach(x => out.push({t:x.t, opt:true, sup:x.sup}));
@@ -508,7 +508,9 @@ function parseRot(text){
 const RLBL = [[/\bPre-C(\d)\b/g, '$1돌 미만'], [/\bC(\d)\+/g, '$1돌 이상'], [/\bC(\d)\b/g, '$1돌'], [/\bR(\d) /g, '$1재련 '], [/Non-TTDS/g, '영웅담 없음'], [/\bTTDS\b/g, '영웅담'],
   [/4pc NO\b/g, '옛 왕실의 의식 4세트'], [/4pc TotM\b/g, '견고한 천암 4세트'], [/\bInstructor\b/g, '교관'], [/\bDeepwood\b/g, '숲의 기억'], [/Hakushin Ring/g, '하쿠신의 고리'], [/Sacrificial Bow/g, '제례활'], [/\bTF\b/g, '번개 같은 분노'],
   [/^Standard$/i, '기본'], [/Short rot(ation)?/gi, '짧은 사이클'], [/Long rot(ation)?/gi, '긴 사이클'], [/Super Rot/gi, '슈퍼 모드'], [/Odd rotations/gi, '홀수 사이클'], [/Even rotations/gi, '짝수 사이클'], [/Other weapons/gi, '다른 무기'],
-  [/\b(\d)E\b/g, '스킬 $1번'], [/~(\d+)s\b/g, '· 약 $1초'], [/\bwith\b/g, '+'], [/\bon\b/g, '·'], [/Enabler\b/g, '개시자'], [/Hybrid Mode/g, 'Hybrid 모드']];
+  [/\b(\d)E\b/g, '스킬 $1번'], [/~(\d+)s\b/g, '· 약 $1초'], [/No Melted Burst/gi, '원소폭발 융해 없음'], [/With Vaporized Burst/gi, '원소폭발 증발'], [/Melted Burst/gi, '원소폭발 융해'], [/Simple \/ AoE/gi, '간단 / 광역'], [/Single-Target/gi, '단일 대상'],
+  [/Normal Rotation/gi, '일반 사이클'], [/Split Rotation/gi, '나눈 사이클'], [/Sacrificial Fragments/g, '제례의 악장'], [/Burst Every Rotation/gi, '매 사이클 원소폭발'], [/Burst Every Other/gi, '한 사이클 걸러 원소폭발'],
+  [/Other Weapon/gi, '다른 무기'], [/\bFavonius\b/g, '페보니우스'], [/\bping\b/g, '핑'], [/^Only /, ''], [/ or /g, ' 또는 '], [/ and /g, ' · '], [/\bwith\b/g, '+'], [/\bon\b/g, '·'], [/Enabler\b/g, '개시자'], [/Hybrid Mode/g, 'Hybrid 모드']];
 const rotLabelKo = t => koNames(RLBL.reduce((x, [re, ko]) => x.replace(re, ko), t));
 const koNames = t => t.replace(/(Dendro|Geo|Cryo|Hydro|Pyro|Anemo|Electro) Traveler/g, (_, e) => TRAV[e.toLowerCase()] + ' 여행자')
   .replace(/\b[A-Z][a-z]+ [A-Z][a-z]+\b/g, w => CHARS.some(c => c.id === w) ? nm(w) : w)
