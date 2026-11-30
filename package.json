@@ -1,0 +1,8 @@
+{
+  "name": "genshin-party-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "원신 파티 편성 도우미 (개인·친구 공유용)",
+  "scripts": { "build": "node scripts/build.js" },
+  "dependencies": { "genshin-db": "5.2.15" }
+}

@@ -1,0 +1,112 @@
+{
+  "Keqing": {
+    "role": "필드 메인딜러 (번개)",
+    "checkedAt": "2026-11-29",
+    "confidence": "KQM 퀵가이드 기준. 게시 시점의 버전은 확실하지 않음 (본문에 날라크라이·라우마·이네파 언급이 있어 최근 메타 반영으로 추정).",
+    "teams": [
+      {
+        "name": "촉진(Aggravate)",
+        "reaction": "촉진",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Fischl", "role": "번개 오프필드"},
+          {"id": "Nahida", "role": "풀 원소"},
+          {"id": "Kaedehara Kazuha", "role": "바람 버퍼"}
+        ]
+      },
+      {
+        "name": "촉진(Aggravate)",
+        "reaction": "촉진",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Fischl", "role": "번개 오프필드"},
+          {"id": "Nahida", "role": "풀 원소"},
+          {"id": "Xilonen", "role": "버퍼·힐러 (유연)"}
+        ]
+      },
+      {
+        "name": "촉진(Aggravate)",
+        "reaction": "촉진",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Kujou Sara", "role": "번개 (6돌 기준)"},
+          {"id": "Nahida", "role": "풀 원소"},
+          {"id": "Xilonen", "role": "버퍼·힐러 (유연)"}
+        ]
+      },
+      {
+        "name": "촉진(Aggravate)",
+        "reaction": "촉진",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Fischl", "role": "번개 오프필드"},
+          {"id": "Kirara", "role": "풀 원소"},
+          {"id": "Sucrose", "role": "바람 버퍼"}
+        ]
+      },
+      {
+        "name": "만개(Quickbloom)",
+        "reaction": "만개",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Lauma", "role": "풀 서포터"},
+          {"id": "Xingqiu", "role": "물 원소"},
+          {"id": "Ineffa", "role": "번개 실드·달 감전"}
+        ]
+      },
+      {
+        "name": "만개(Quickbloom)",
+        "reaction": "만개",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Nahida", "role": "풀 원소"},
+          {"id": "Furina", "role": "물 원소"},
+          {"id": "Baizhu", "role": "풀 힐러·버퍼"}
+        ]
+      },
+      {
+        "name": "과부하(Overload)",
+        "reaction": "과부하",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Chevreuse", "role": "과부하 서포터"},
+          {"id": "Xiangling", "role": "불 원소"},
+          {"id": "Fischl", "role": "번개 오프필드"}
+        ]
+      },
+      {
+        "name": "과부하(Overload)",
+        "reaction": "과부하",
+        "members": [
+          {"id": "Keqing", "role": "메인딜러"},
+          {"id": "Chevreuse", "role": "과부하 서포터"},
+          {"id": "Mavuika", "role": "불 딜러"},
+          {"id": "Ororon", "role": "번개"}
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "context": "촉진",
+        "sets": ["4세트 번개 같은 분노 (촉진 팀에서 딜 최상위로 서술)", "4세트 도금된 꿈 / 4세트 뇌명을 평정한 존자 (경쟁력 있음)", "2세트 번개 같은 분노 + 2세트 공격력% 또는 원소마스터리 또는 그림자 사냥꾼"],
+        "note": "번개 같은 분노를 쓰지 않는 2+2 조합은 대체로 권장되지 않음. 4세트 미완의 몽상(과증발 계열 팀)·그림자 사냥꾼(푸리나 팀)은 특정 상황용."
+      },
+      {
+        "context": "과부하",
+        "sets": ["2세트 번개 같은 분노 + 2세트 공격력% 또는 그림자 사냥꾼", "4세트 뇌명을 평정한 존자 (소폭 열세)"],
+        "note": "과부하에서는 4세트 번개 같은 분노가 권장되지 않음. 4세트 조화로운 공상의 단편은 매우 강하나 무기 Finale of the Deep(한국어명 확인 안 됨)과 힐러(슈브르즈)가 필요하다고 서술됨."
+      }
+    ],
+    "mainStats": {
+      "sands": "공격력% 또는 원소마스터리 (과부하는 공격력%)",
+      "goblet": "번개 원소 피해 보너스",
+      "circlet": "치명타 확률/피해"
+    },
+    "substats": "출처에 순위 명시 없음 (촉진: 치명타 > 공격력% = 원소마스터리, 과부하: 치명타 > 공격력%). 원소 충전 효율은 따로 맞추지 않아도 된다고 서술됨.",
+    "talent": "90레벨 > 일반공격 ≥ 폭발 > 스킬 (세 개를 비슷하게 올리는 것을 권장). 100레벨은 선택 사항.",
+    "rotation": "기본 콤보는 스킬(E) → 폭발(Q) → 스킬(E) 후 일반공격1 + 강공격 반복 (표기 EQE N1C). 팀별 상세 사이클은 아래 출처에 있음.",
+    "sources": [
+      {"title": "KeqingMains - Keqing Quick Guide", "url": "https://keqingmains.com/q/keqing-quickguide/"}
+    ]
+  }
+}
