@@ -64,6 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mt:hover{border-color:var(--hov)}
 .mt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .mname{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.rkn{font-size:11px;color:var(--mute);font-weight:700;min-width:14px}
 .hot{font-size:11px;background:var(--accbg);color:var(--acc);border-radius:5px;padding:0 6px;font-weight:700}
 .mav{display:flex;gap:4px}
 
@@ -231,7 +232,7 @@ details.about .body{padding:0 16px 12px;font-size:13.5px;color:var(--mute)}
 <body>
 <div class="top"><div class="wrap"><h1 id="home" title="처음으로">원신 파티 편성 도우미</h1><button class="btn" id="openOwn"></button></div></div>
 <div class="wrap" id="app"></div>
-<footer class="foot"><div class="wrap">이 사이트는 개인이 만든 비공식 팬 사이트이며 HoYoverse와 관련이 없습니다. 원신(Genshin Impact)과 게임 속 캐릭터 이미지·이름의 저작권은 HoYoverse에 있습니다. 공략 내용은 KeqingMains·GameWith·Game8·genshin.gg를 정리한 것으로, 각 화면의 출처 링크에서 원문을 볼 수 있습니다.</div></footer>
+<footer class="foot"><div class="wrap">이 사이트는 개인이 만든 비공식 팬 사이트이며 HoYoverse와 관련이 없습니다. 원신(Genshin Impact)과 게임 속 캐릭터 이미지·이름의 저작권은 HoYoverse에 있습니다. 공략 내용은 KeqingMains·GameWith·Game8·genshin.gg, 실사용률은 AZA.GG를 정리한 것으로, 각 화면의 출처 링크에서 원문을 볼 수 있습니다.</div></footer>
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="내 캐릭터"></div>
 <div class="modal" id="pick" role="dialog" aria-modal="true" aria-label="캐릭터 고르기"></div>
@@ -246,6 +247,7 @@ const METAT = __METAT__;
 const TEAMSX = __TEAMSX__;
 const MULTI = __MULTI__;
 const ROTB = __ROTB__;
+const USAGE = __USAGE__;
 // 예시 팀 라벨(원문 소제목) 중 자주 나오는 반응·역할 이름만 한국어로. 나머지는 원문 그대로.
 const LBL = [[/Burnmelt/gi,'연소 융해'],[/Burnvape/gi,'연소 증발'],[/Dendro Traveler/,'풀 여행자'],[/Hydro Traveler/,'물 여행자'],[/Pyro Traveler/,'불 여행자'],[/Limited Roster Alternatives?/i,'저보유 대안'],[/Freeze/g,'빙결'],[/Mono Cryo/g,'얼음 단일'],[/Mono Pyro/g,'불 단일'],[/Mono Geo/g,'바위 단일'],[/Reverse Melt/g,'역융해'],[/Forward Melt/g,'정융해'],[/Reverse Vaporize|Reverse Vape/g,'역증발'],[/Forward Vaporize|Forward Vape/g,'정증발'],
   [/Vapemelt/g,'증발·융해'],[/Vaporize/g,'증발'],[/Melt/g,'융해'],[/Overvape/g,'과증발'],[/Overloaded/g,'과부하'],[/Electro-Charged/g,'감전'],[/Lunar-Charged/g,'달 감전'],[/Lunar-Crystallized?/g,'달 결정화'],[/Lunar-Bloom/g,'달 개화'],[/Hyperbloom/g,'만개'],[/Quickbloom/g,'촉진 개화'],[/Burgeon/g,'발화'],[/Nilou Bloom/g,'니루 개화'],[/Bloom/g,'개화'],
@@ -383,8 +385,8 @@ const roleShort = s => official((s || '').split(' — ')[0].replace(/\(.*?\)/g, 
 
 const SRC_KO = {GameWith:'GameWith', Game8:'Game8', 'genshin.gg':'genshin.gg', KQM:'KQM'};
 function multiOptions(id){
-  return MULTI[id].teams.map((t, i) => ({key:'g' + i, src:t.src, label:`${koNames(xlabel(t.label)) || '추천 팀'}: ${t.slots.slice(1).map(sl => nm(sl[0])).join(', ')}`,
-    name:koNames(xlabel(t.label)) || '추천 팀', ids:t.slots.map(sl => sl[0]), rots:t.rots || [],
+  return MULTI[id].teams.map((t, i) => ({key:'g' + i, src:t.src, use:t.use, label:`${koNames(xlabel(t.label)) || '추천 팀'}: ${t.slots.slice(1).map(sl => nm(sl[0])).join(', ')}`,
+    name:t.use && t.src[0] === 'AZA.GG' ? `실사용 ${t.use[0]}위 · ${t.use[1]}` : (koNames(xlabel(t.label)) || '추천 팀'), ids:t.slots.map(sl => sl[0]), rots:t.rots || [],
     xm:t.slots.map(sl => ({id:sl[0], note:'', alts:sl.slice(1).map(a => ({id:a, note:''}))}))}));
 }
 function teamOptions(id){
@@ -448,6 +450,7 @@ function slotMeta(i){
     return {id:S.origin[i], role:bm ? bm.role : '', alts:bm ? bm.alts : []};
   }
   if (S.team === 'best' && g && g.best) return g.best.members[i];
+  if (S.team[0] === 'u') return {id:S.origin[i], role:'', alts:[]};
   const opt = teamOptions(S.core).find(o => o.key === S.team);
   if (opt && opt.xm){
     const m = opt.xm[i], b = BUILDS[m.id];
@@ -517,7 +520,7 @@ function rotSteps(steps){
       a.or ? h('span', {class:'ar'}, '또는') : h('span', {class:'ab' + (a.opt ? ' opt' : '')}, a.t, a.opt ? ' (선택)' : '', a.sup ? h('sup', {}, a.sup) : null)])))));
 }
 function rotationView(id, opt){
-  const rots = opt && opt.rots && opt.rots.length ? opt.rots : null, basic = ROTB[id], old = !MULTI[id] && ROT[id];
+  const rots = opt && opt.rots && opt.rots.length ? opt.rots : null, basic = ROTB[id], old = !ROTB[id] && ROT[id];
   const legend = h('p', {class:'rlegend'}, '스킬 = 원소전투 스킬 · 폭발 = 원소폭발 · 짧게/길게 = 버튼을 짧게/길게 누름 · 대시 = 동작을 끊고 대시 · (선택) = 상황에 따라');
   return h('section', {class:'box rot'},
     h('h3', {}, '사이클'),
@@ -539,9 +542,27 @@ function rotationView(id, opt){
     !rots && !basic && !old ? h('p', {class:'vl'}, '출처에서 이 캐릭터의 사이클을 찾지 못했습니다 (알 수 없음).') : null,
     !rots && basic && MULTI[id] ? h('p', {class:'hint'}, '이 파티의 팀별 사이클은 출처에 없어서 기본 사이클만 보여줍니다.') : null);
 }
+const mainOf = ids => ids.find(id => /메인\s?딜러|필드 [^/]*딜러|필드 딜러/.test((BUILDS[id] || {}).role || '') && !/오프필드/.test((BUILDS[id] || {}).role || ''))
+  || ids.find(id => /딜러/.test((BUILDS[id] || {}).role || '') && !/서포터|오프필드|서브/.test((BUILDS[id] || {}).role || '')) || ids[0];
+function loadUsage(i){
+  const ids = USAGE.teams[i][0], core = mainOf(ids), key = [...ids].sort().join('|');
+  S.core = core;
+  const o = teamOptions(core).find(x => [...x.ids].sort().join('|') === key);
+  try { history.replaceState(null, '', '#c-' + slug(core)); } catch(e){}
+  if (o) loadTeam(o.key); else { S.team = 'u' + i; S.slots = [core, ...ids.filter(x => x !== core)]; S.origin = [...S.slots]; render(); }
+  window.scrollTo({top:0});
+}
+function usageStrip(){
+  const top = USAGE.teams.slice(0, 10);
+  return h('section', {class:'sec'},
+    h('h2', {}, '요즘 많이 쓰는 파티', h('small', {}, `나선 비경 실사용률 · ${USAGE.source.name} ${USAGE.source.date} 집계 (${USAGE.source.region})`)),
+    h('div', {class:'mgrid'}, top.map(([ids, use], i) => { const core = mainOf(ids); return h('button', {class:'mt', title:ids.map(nm).join(', '), onclick:() => loadUsage(i)},
+      h('span', {class:'mname'}, h('span', {class:'rkn'}, i + 1), `${nm(core)} 파티`, h('span', {class:'hot'}, use)),
+      h('span', {class:'mav'}, [core, ...ids.filter(x => x !== core)].map(id => mini(id, S.owned.size && !S.owned.has(id) ? ' no' : '')))); })));
+}
 function metaStrip(){
   return h('section', {class:'sec'},
-    h('h2', {}, '요즘 뜨는 파티', h('small', {}, `GameWith 7.2 메타 팀 · ${METAT.source.updated} 갱신`)),
+    h('h2', {}, '공략 사이트 추천 메타 팀', h('small', {}, `GameWith 7.2 · ${METAT.source.updated} 갱신`)),
     h('div', {class:'mgrid'}, METAT.teams.map((t, i) => h('button', {class:'mt' + (S.team === 'm' + i ? ' on' : ''), title:t.ids.map(nm).join(', '), onclick:() => loadMeta(i)},
       h('span', {class:'mname'}, `${nm(t.ids[0])} 파티`, t.top ? h('span', {class:'hot'}, '최강') : null),
       h('span', {class:'mav'}, t.ids.map(id => mini(id, S.owned.size && !S.owned.has(id) ? ' no' : '')))))));
@@ -622,7 +643,8 @@ function card(i){
 function teamTag(g){
   if (S.team[0] === 'm') return h('span', {class:'tag hot'}, '7.2 인기 파티');
   if (S.team === 'best' && g && g.best) return h('span', {class:'tag'}, g.best.basis === 'stated' ? '출처 1순위 팀' : '출처 첫 팀');
-  if (S.team[0] === 'g'){ const o = teamOptions(S.core).find(x => x.key === S.team); return h('span', {class:'tag'}, o ? o.src.join(' · ') : '출처 팀'); }
+  if (S.team[0] === 'g'){ const o = teamOptions(S.core).find(x => x.key === S.team); return h('span', {class:'tag' + (o && o.use ? ' hot' : '')}, o ? o.src.join(' · ') + (o.use ? ` · 실사용 ${o.use[0]}위 (${o.use[1]})` : '') : '출처 팀'); }
+  if (S.team[0] === 'u') return h('span', {class:'tag hot'}, `실사용 ${+S.team.slice(1) + 1}위 (${USAGE.teams[+S.team.slice(1)][1]})`);
   if (S.team[0] === 'x') return h('span', {class:'tag'}, '출처 예시 팀');
   if (S.team[0] === 'o') return h('span', {class:'tag'}, '다른 공략에 나온 팀');
   if (S.team === 'solo') return h('span', {class:'tag miss'}, '팀 정보 없음');
@@ -657,10 +679,11 @@ function party(){
     h('div', {class:'lineup'}, S.slots.map((_, i) => card(i))),
     rotationView(S.core, opts.find(o => o.key === S.team)),
     h('details', {class:'box about'}, h('summary', {}, '데이터 안내'), h('div', {class:'body'},
-      MULTI[S.core] ? h('p', {}, '파티는 GameWith·Game8·genshin.gg·KQM에서 모아 출처별로 표시합니다. 팀 순서는 갱신일이 최신인 출처 먼저이며 강함 순위가 아닙니다. 파티원 세팅은 KQM 퀵가이드 기준입니다. 딜 계산은 하지 않습니다.')
+      MULTI[S.core] ? h('p', {}, '파티는 AZA.GG 나선 비경 실사용률(2026-11-30 집계)과 GameWith·Game8·genshin.gg(7.2 기준, 2026-11 갱신)·KQM에서 모아 출처별로 표시합니다. 실사용 팀(사용률 1% 이상)을 먼저, 그다음 갱신일이 최신인 공략 사이트 순서이며, 공략 사이트 팀의 순서는 강함 순위가 아닙니다. 파티원 세팅은 KQM 퀵가이드 기준입니다. 딜 계산은 하지 않습니다.')
         : h('p', {}, '팀, 대체 캐릭터, 세팅, 사이클은 각 캐릭터의 KeqingMains 퀵가이드 내용만 옮겼습니다. 딜 계산은 하지 않습니다.'),
       S.team[0] === 'm' ? h('p', {}, '인기 파티는 ', h('a', {href:METAT.source.url, target:'_blank', rel:'noopener noreferrer'}, 'GameWith 7.2 메타 팀'), ` 목록(${METAT.source.updated} 갱신)의 순서입니다. 사용률 통계가 아닙니다.`, METAT.teams[+S.team.slice(1)].alt ? ' ' + METAT.teams[+S.team.slice(1)].alt + '.' : '') : null,
       g && g.best && g.best.basis !== 'stated' ? h('p', {}, '이 캐릭터는 출처가 최선 팀을 정하지 않아 첫 번째 팀을 보여줍니다.') : null,
+      S.team[0] === 'u' || (MULTI[S.core] && MULTI[S.core].src['AZA.GG']) ? h('p', {}, '실사용률은 AZA.GG가 모은 나선 비경 기록 기준이며 전체 플레이어 통계가 아닙니다. 사용률 = 집계된 기록 중 이 팀을 쓴 비율.') : null,
       MULTI[S.core] ? h('p', {}, '파티 출처 (갱신일): ', Object.entries(MULTI[S.core].src).map(([k, v], n) => [n ? ' · ' : '', h('a', {href:v.url, target:'_blank', rel:'noopener noreferrer'}, k), v.updated ? ` (${v.updated})` : ''])) : null,
       g ? h('p', {}, official(g.confidence))
         : S.team[0] === 'x' ? h('p', {}, '이 캐릭터는 전체 공략 대신 KQM 퀵가이드의 예시 팀을 그대로 옮겼습니다. 원문에 따르면 전체 목록이 아니며 순서가 강함 순위도 아닙니다. 원문에서 "A / B"로 적힌 자리는 "없으면 대신"에 있습니다. ', BUILDS[S.core] ? h('a', {href:BUILDS[S.core].url, target:'_blank', rel:'noopener noreferrer'}, '원문 보기') : null)
@@ -675,6 +698,7 @@ function home(){
       h('h2', {}, '누구로 파티를 짤까요?'),
       h('p', {}, '중심 캐릭터를 고르면 4인 파티와 파티원별 성유물·주옵션·특성을 보여드려요.'),
       h('button', {class:'btn pri', onclick:openPick}, ico('search'), '캐릭터 고르기')),
+    usageStrip(),
     metaStrip()
   ];
 }

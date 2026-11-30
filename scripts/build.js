@@ -53,6 +53,7 @@ const best = require(R('data', 'best.js'));
 const teamsx = require(R('data', 'teams_kqm.js'));
 const multi = require(R('data', 'meta_multi.js'));
 const rotb = require(R('data', 'rot_basic.js'));
+const usage = require(R('data', 'usage_aza.js'));
 for (const [k, b] of Object.entries(best)) { if (guides[k]) guides[k].best = b; else console.error('best without guide:', k); }
 for (const k of Object.keys(guides)) guides[k] = walk(guides[k]);
 
@@ -102,6 +103,7 @@ for (const [k, v] of Object.entries(multi)) {
   for (const t of v.teams) for (const sl of t.slots) for (const id of sl) if (!ids.has(id)) { console.error('multi member', k, id); bad++; }
 }
 for (const k of Object.keys(rotb)) if (!ids.has(k)) { console.error('rotb key', k); bad++; }
+for (const [t] of usage.teams) for (const id of t) if (!ids.has(id)) { console.error('usage member', id); bad++; }
 if (bad) process.exit(1);
 
 const tpl = fs.readFileSync(R('scripts', 'template.html'), 'utf8');
@@ -115,7 +117,8 @@ const out = tpl
   .replace('__METAT__', () => JSON.stringify(meta2))
   .replace('__TEAMSX__', () => JSON.stringify(teamsx))
   .replace('__MULTI__', () => JSON.stringify(multi))
-  .replace('__ROTB__', () => JSON.stringify(rotb));
+  .replace('__ROTB__', () => JSON.stringify(rotb))
+  .replace('__USAGE__', () => JSON.stringify(usage));
 console.log('builds:', Object.keys(builds).length, '| example-team chars:', Object.keys(teamsx).length);
 fs.writeFileSync(R('site', 'index.html'), out);
 
@@ -135,7 +138,8 @@ if (fs.existsSync(iconDir)) {
     .replace('__METAT__', () => JSON.stringify(meta2))
     .replace('__TEAMSX__', () => JSON.stringify(teamsx))
   .replace('__MULTI__', () => JSON.stringify(multi))
-  .replace('__ROTB__', () => JSON.stringify(rotb));
+  .replace('__ROTB__', () => JSON.stringify(rotb))
+  .replace('__USAGE__', () => JSON.stringify(usage));
   const head = outA.slice(outA.indexOf('<head>') + 6, outA.indexOf('</head>'))
     .replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '')
     .replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:viewport-fit-sides" content="cover">');

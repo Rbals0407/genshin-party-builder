@@ -40,10 +40,11 @@ npm run build
 | `data/best.js` | 캐릭터별 추천 파티와 자리별 대체 캐릭터 |
 | `data/builds.js` | 파티원 세팅 요약 (KQM 퀵가이드). 2026-11-29에 공략이 없던 56명 추가 → 전체 공략 19명 포함 121명 |
 | `data/teams_kqm.js` | 공략이 없는 캐릭터 100명의 출처 예시 팀 (KQM 퀵가이드 팀 섹션의 "A — B — C — D" 줄, 2026-11-29 추출). "A / B" 자리는 대체 캐릭터로 들어감 |
-| `data/meta_multi.js` | 6.0 이후 캐릭터 21명의 출처별 파티 (GameWith·Game8·genshin.gg·KQM, 2026-11-30 수집). KQM 팀별 예시 사이클 원문과 각주(한국어) 포함 |
+| `data/meta_multi.js` | 캐릭터 124명의 출처별 파티 (AZA.GG 실사용률 + GameWith·Game8·genshin.gg 7.2 기준 + KQM, 2026-11-30 수집). 6.0 이후 캐릭터는 KQM 팀별 예시 사이클과 각주(한국어) 포함 |
+| `data/usage_aza.js` | AZA.GG 나선 비경 팀 사용률 (Global, 2026-11-30 집계). 첫 화면 '요즘 많이 쓰는 파티' |
 | `data/rot_basic.js` | 6.0 이후 캐릭터 기본 사이클 (GameWith·Game8 원문을 한국어로 옮김) |
 | `data/rotations.js` | 사이클 단계 (6.0 이전 공략 캐릭터용) |
-| `data/meta.js` | 요즘 뜨는 파티 (GameWith 7.2 메타 팀, 2026-11-15 갱신) |
+| `data/meta.js` | 공략 사이트 추천 메타 팀 (GameWith 7.2, 2026-11-15 갱신) |
 
 캐릭터 기본 정보(이름, 원소, 무기)는 npm 패키지 `genshin-db`에서 가져옵니다.
 성유물 세트는 데이터에 `{{영문 세트명}}`으로 쓰면 빌드 때 게임 한국어 이름으로 바뀝니다.
