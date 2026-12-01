@@ -176,34 +176,59 @@ details.more h4{font-size:12px;color:var(--mute);margin:0 0 8px;font-weight:700}
 
 /* 사이클 */
 .rot{padding:14px 16px;margin-top:12px}
-.rot h3{margin:0 0 4px;font-size:15px}
-.rblock{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
-.rblock:first-of-type{border-top:0;padding-top:0}
-.rblock h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
-.rv{margin-bottom:12px}
-.rvl{font-size:12.5px;color:var(--mute);margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.rnotes{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--mute)}
-.rnotes li{margin:2px 0}
-.rlegend{font-size:12px;color:var(--mute);margin:4px 0 0}
-details.raw summary{font-size:12px;color:var(--mute);cursor:pointer;margin-top:6px}
-details.raw code{display:block;font-size:12px;background:var(--soft);border-radius:6px;padding:6px 8px;margin-top:4px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-.ab.opt{background:none;border:1px dashed var(--hov)}
-.ab sup,.rwho sup{font-size:10px;color:var(--mute);margin-left:1px}
-.bsteps{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6}
-.bsteps li{margin:3px 0}
-.rnote{margin:0 0 8px;color:var(--mute);font-size:13px}
-.rsteps{list-style:none;margin:0;padding:0;counter-reset:st}
-.rsteps li{counter-increment:st;display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line2);flex-wrap:wrap}
-.rsteps li:first-child{border-top:0}
-.rsteps li::before{content:counter(st);width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--mute);font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none}
-.rwho{display:flex;align-items:center;gap:8px;font-weight:700;min-width:140px;white-space:nowrap;flex:none}
-.rwho .mini{width:24px;height:24px;border-radius:6px}
+.rot h3{margin:0;font-size:15px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legend summary{font-size:12px;color:var(--mute);cursor:pointer}
+.legend .lg{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;max-width:640px}
+.rblock{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.rhead + .rblock{border-top:0;padding-top:4px}
+.rvtabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rvt-l{font-weight:700;font-size:14px;margin-right:2px}
+.rvt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--mute)}
+.rvt:hover{border-color:var(--hov)}
+.rvt.on{background:var(--text);border-color:var(--text);color:var(--on)}
+.rsteps{list-style:none;margin:0;padding:0}
+.rsteps > li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.rsteps > li:first-child{border-top:0}
+.rsteps > li.opt{opacity:.72}
+.rsteps > li.main{background:var(--soft);border-radius:10px;padding:10px;border-top-color:transparent;margin:4px 0}
+.rsteps > li.main + li{border-top-color:transparent}
+.rn{width:22px;height:22px;border-radius:7px;background:var(--soft);color:var(--mute);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+li.main > .rn{background:var(--text);color:var(--on)}
+.rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.rline{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.rline.alt{padding-left:4px;font-size:13px}
+.rwho{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;min-width:128px;white-space:nowrap}
+.rwho .mini{width:26px;height:26px;border-radius:7px}
+.rline.alt .rwho{font-size:13px;min-width:0}.rline.alt .rwho .mini{width:20px;height:20px;border-radius:5px}
 .racts{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.ab{font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--text)}
-.ab.q{background:var(--text);color:var(--on)}
-.ar{color:var(--mute)}
-.rep{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--hov);border-radius:8px;padding:3px 6px}
-.rep b{font-size:12.5px;color:var(--mute);margin-left:2px}
+.ab{display:inline-flex;align-items:center;font-size:13px;border-radius:7px;padding:3px 9px;line-height:1.35;border:1px solid transparent}
+.ab.k-e{border-color:var(--text);color:var(--text);background:var(--card)}
+.ab.k-q{background:var(--text);color:var(--on);font-weight:700}
+.ab.k-a{background:var(--soft);color:var(--text)}
+.ab.k-m{background:none;color:var(--mute);padding:3px 4px}
+.ab.k-c{background:var(--accbg);color:var(--acc);font-weight:700}
+.ab.k-t{background:none;color:var(--mute);padding:3px 2px;font-size:12.5px}
+.ab.opt{border-style:dashed;border-color:var(--hov)}
+.ab.k-q.opt{background:var(--card);color:var(--text);border-color:var(--text)}
+.ab i{font-style:normal;font-size:11px;color:var(--mute);margin-left:3px}
+.ab.k-q.opt i{color:var(--mute)}
+.ab sup,.rwho sup,.rep sup{font-size:10px;margin-left:2px;color:inherit;opacity:.8}
+.ar{color:var(--mute);font-size:12px}
+.ar.or{font-size:12px;padding:0 2px}
+.rep{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:9px;padding:3px 6px 3px 4px}
+.rep b{font-size:12.5px;color:var(--text);margin-left:2px}
+.rnote{font-size:12.5px;color:var(--mute);line-height:1.5;padding-left:2px}
+.rnote sup{font-weight:700;margin-right:2px}
+.rrest{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.rnote0{margin:0 0 8px;color:var(--mute);font-size:13px}
+.rv{margin-bottom:14px}
+.rvl{font-size:12.5px;color:var(--mute);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.bsteps{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.55;display:flex;flex-direction:column;gap:7px}
+.bsteps li{display:flex;gap:10px;align-items:flex-start}
+details.raw summary{font-size:12px;color:var(--mute);cursor:pointer;margin-top:10px}
+details.raw code{display:block;font-size:12px;background:var(--soft);border-radius:6px;padding:6px 8px;margin-top:4px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+@media (max-width:600px){.rwho{min-width:0}.rline{gap:6px}}
 details.about{margin:12px 0 40px}
 details.about summary{padding:12px 16px;cursor:pointer;font-size:13.5px;color:var(--mute)}
 details.about .body{padding:0 16px 12px;font-size:13.5px;color:var(--mute)}
@@ -424,6 +449,7 @@ function teamOptions(id){
   return out;
 }
 function loadTeam(key){
+  S.rv = 0;
   const opts = teamOptions(S.core);
   const opt = opts.find(o => o.key === key) || opts[0];
   S.team = opt.key; S.slots = [...opt.ids]; S.origin = [...opt.ids];
@@ -474,36 +500,35 @@ const ACT = {E:['원소전투 스킬','e'], tE:['원소전투 스킬 짧게','e'
 const actBadge = a => { const x = ACT[a] || [a, 'na']; return h('span', {class:'ab ' + x[1]}, x[0]); };
 // KQM 약식 사이클 표기 → 단계별 한국어
 const NAMEMAP = (() => { const m = {}; for (const c of CHARS){ m[c.id.toLowerCase()] = c.id; const w = c.id.split(' '); if (w.length > 1) w.forEach(x => { if (!m[x.toLowerCase()]) m[x.toLowerCase()] = c.id; }); }
-  Object.assign(m, {kazuha:'Kaedehara Kazuha', raiden:'Raiden Shogun', yae:'Yae Miko', kokomi:'Sangonomiya Kokomi', heizou:'Shikanoin Heizou', mizuki:'Yumemizuki Mizuki', childe:'Tartaglia', shinobu:'Kuki Shinobu', traveler:'Lumine', neuvilette:'Neuvillette', vodynitsa:'Vodyanitsa', ciltali:'Citlali'}); return m; })();
+  Object.assign(m, {kazuha:'Kaedehara Kazuha', raiden:'Raiden Shogun', yae:'Yae Miko', kokomi:'Sangonomiya Kokomi', heizou:'Shikanoin Heizou', mizuki:'Yumemizuki Mizuki', childe:'Tartaglia', shinobu:'Kuki Shinobu', traveler:'Lumine', neuvilette:'Neuvillette', vodynitsa:'Vodyanitsa', ciltali:'Citlali', columba:'Columbina', alhatiham:'Alhaitham', sigewine:'Sigewinne'}); return m; })();
 const TRAV = {dendro:'풀', geo:'바위', cryo:'얼음', hydro:'물', pyro:'불', anemo:'바람', electro:'번개', cmc:'얼음', dmc:'풀', gmc:'바위', hmc:'물', pmc:'불', amc:'바람', emc:'번개'};
-const travKo = key => { const m = key.match(/^(\w+) traveler$/) || key.match(/^([cdghpae]mc)$/); return m && TRAV[m[1]] ? TRAV[m[1]] + ' 여행자' : null; };
+const travKo = key => { if (key === 'traveler') return '여행자'; const m = key.match(/^(\w+) traveler$/) || key.match(/^([cdghpae]mc)$/); return m && TRAV[m[1]] ? TRAV[m[1]] + ' 여행자' : null; };
 const SUP = '¹²³⁴⁵';
-const ACTKO = {E:'스킬', tE:'스킬 짧게', hE:'스킬 길게', shE:'스킬 살짝 길게', sQ:'폭발', Q:'폭발', C:'강공격', D:'대시', J:'점프', P:'낙하 공격', A:'조준 사격', W:'걷기', combo:'주력 콤보', spam:'연타'};
+// 행동 종류: e 스킬, q 폭발, a 공격, m 이동(대시·점프·걷기), c 주력 콤보, t 기타 글
+const ACTKO = {E:['스킬','e'], tE:['스킬 짧게','e'], hE:['스킬 길게','e'], shE:['스킬 살짝 길게','e'], sE:['스킬','e'], Q:['폭발','q'], sQ:['짧은 폭발','q'],
+  C:['강공격','a'], CA:['강공격','a'], NA:['일반 공격','a'], D:['대시','m'], J:['점프','m'], W:['걷기','m'], P:['낙하 공격','a'], A:['조준 사격','a'], F:['마무리 공격','a']};
+const WORDKO = {combo:['주력 콤보','c'], spam:['연타','a'], burst:['폭발','q'], skill:['스킬','e'], melt:['융해','t'], vape:['증발','t'], swap:['교체','m'], wait:['대기','m'],
+  floating:['공중','t'], state:['상태','t'], setup:['준비','t'], full:['끝까지','t'], hold:['길게','t'], tap:['짧게','t'], with:['+','t'], for:['','t'], until:['~까지','t'], or:['또는','or'], then:['→','t']};
+const isSup = ch => SUP.includes(ch);
 function actsKo(str){
-  const out = []; let m; if (/catch (?:her |his |their )?particles/i.test(str)) out.push({t:'원소 입자 받기'}); const re = /(\d+(?:-\d+)?)\[([^\]]*)\]|\(([^)]*)\)|(sh|t|h|s)?(E|Q)|N(\d+)|\b(combo|spam)\b|([CDJPAW])|(\/)|([¹²³⁴⁵])|(\d)/g;
+  str = str.replace(/\bfor (\d+(?:\.\d+)?)s\b/gi, '§$1초§').replace(/catch (?:her |his |their )?particles/gi, '§원소 입자 받기§');
+  const out = []; let m;
+  const re = /§([^§]+)§|(\d+(?:-\d+)?)\[([^\]]*)\]|\(([^)]*)\)([¹²³⁴⁵1-5]?)|\b(CA|NA)\b|\b([A-Z][a-z]{2,})\b|(h|l)P|(sh|t|h|s)?(E|Q)|N(1\d|\d)(?:-(\d))?(\+)?|([CDJPAWF])|(\/)|([¹²³⁴⁵])|(\d)|([A-Za-z]{2,})/g;
+  const supTo = x => { if (out.length) out[out.length - 1].sup = (out[out.length - 1].sup || '') + x; };
   while ((m = re.exec(str))){
-    if (m[1]) out.push({t:`(${actsKo(m[2]).map(x => x.t).join(' → ')}) ×${m[1].replace('-', '~')}`});
-    else if (m[3] != null) actsKo(m[3]).forEach(x => out.push({t:x.t, opt:true, sup:x.sup}));
-    else if (m[5]) out.push({t:ACTKO[(m[4] || '') + m[5]] || ACTKO[m[5]]});
-    else if (m[6]) out.push({t:`일반 공격 ${m[6]}타`});
-    else if (m[7]) out.push({t:ACTKO[m[7]]});
-    else if (m[8]) out.push({t:ACTKO[m[8]]});
-    else if (m[9]) out.push({t:'또는', or:true});
-    else if (m[10] || m[11]){ if (out.length) out[out.length - 1].sup = (out[out.length - 1].sup || '') + (m[10] || m[11]); }
+    if (m[1]) out.push({t:m[1], k:'t'});
+    else if (m[2]) out.push({t:`× ${m[2].replace('-', '~')}`, k:'rep', inner:actsKo(m[3])});
+    else if (m[4] != null){ actsKo(m[4]).forEach(x => out.push({...x, opt:true})); if (m[5]) supTo(m[5]); }
+    else if (m[6]) out.push({t:ACTKO[m[6]][0], k:ACTKO[m[6]][1]});
+    else if (m[7] || m[18]){ const wd = m[7] || m[18], w = WORDKO[wd.toLowerCase()]; if (!w) out.push({t:wd, k:'t'}); else if (w[0]) out.push({t:w[0], k:w[1]}); }
+    else if (m[8]) out.push({t:m[8] === 'h' ? '높은 낙하 공격' : '낮은 낙하 공격', k:'a'});
+    else if (m[10]){ const a = ACTKO[(m[9] || '') + m[10]] || ACTKO[m[10]]; out.push({t:a[0], k:a[1]}); }
+    else if (m[11]) out.push({t:`일반 공격 ${m[11]}${m[12] ? '~' + m[12] : ''}타${m[13] ? ' 이상' : ''}`, k:'a'});
+    else if (m[14]) out.push({t:ACTKO[m[14]][0], k:ACTKO[m[14]][1]});
+    else if (m[15]) out.push({t:'또는', k:'or'});
+    else if (m[16] || m[17]) supTo(m[16] || m[17]);
   }
   return out;
-}
-function parseRot(text){
-  return text.split(/\s*>\s*/).filter(Boolean).map(raw => {
-    let s = raw.trim(), opt = false, sup = '', pre = '';
-    const mp = s.match(/^([A-Za-z][A-Za-z ]{1,24}):\s+(.*)$/); if (mp){ pre = rotLabelKo(mp[1]); s = mp[2]; }
-    const mo = s.match(/^\((.*)\)([¹²³⁴⁵\d]?)$/); if (mo){ opt = true; s = mo[1]; sup = mo[2]; }
-    const w = s.split(/\s+/); let who = null, k = 0, whoText = '';
-    for (let n = Math.min(3, w.length); n >= 1; n--){
-      const key = w.slice(0, n).join(' ').replace(/[¹²³⁴⁵\d]+$/, '').toLowerCase(), tk = travKo(key);
-      if (tk || NAMEMAP[key]){ who = tk ? 'Lumine' : NAMEMAP[key]; whoText = tk || nm(who); k = n; const t = w.slice(0, n).join(' ').match(/[¹²³⁴⁵]+$/); if (t) sup += t[0]; break; } }
-    return {who, whoText: whoText || w[0], acts: actsKo(w.slice(k).join(' ')), opt, sup, pre, raw};
-  });
 }
 const RLBL = [[/\bPre-C(\d)\b/g, '$1돌 미만'], [/\bC(\d)\+/g, '$1돌 이상'], [/\bC(\d)\b/g, '$1돌'], [/\bR(\d) /g, '$1재련 '], [/Non-TTDS/g, '영웅담 없음'], [/\bTTDS\b/g, '영웅담'],
   [/4pc NO\b/g, '옛 왕실의 의식 4세트'], [/4pc TotM\b/g, '견고한 천암 4세트'], [/\bInstructor\b/g, '교관'], [/\bDeepwood\b/g, '숲의 기억'], [/Hakushin Ring/g, '하쿠신의 고리'], [/Sacrificial Bow/g, '제례활'], [/\bTF\b/g, '번개 같은 분노'],
@@ -515,34 +540,83 @@ const rotLabelKo = t => koNames(RLBL.reduce((x, [re, ko]) => x.replace(re, ko), 
 const koNames = t => t.replace(/(Dendro|Geo|Cryo|Hydro|Pyro|Anemo|Electro) Traveler/g, (_, e) => TRAV[e.toLowerCase()] + ' 여행자')
   .replace(/\b[A-Z][a-z]+ [A-Z][a-z]+\b/g, w => CHARS.some(c => c.id === w) ? nm(w) : w)
   .replace(/\b[A-Z][a-z]+\b/g, w => NAMEMAP[w.toLowerCase()] ? nm(NAMEMAP[w.toLowerCase()]) : w);
-function rotSteps(steps){
-  return h('ol', {class:'rsteps'}, steps.map(st => h('li', {},
-    h('span', {class:'rwho'}, st.who ? mini(st.who) : null, st.whoText, st.pre ? h('span', {class:'tag'}, st.pre) : null, st.sup ? h('sup', {}, st.sup) : null, st.opt ? h('span', {class:'tag'}, '선택') : null),
-    h('span', {class:'racts'}, st.acts.map((a, k) => [k && !a.or && !st.acts[k - 1].or ? h('span', {class:'ar'}, '→') : null,
-      a.or ? h('span', {class:'ar'}, '또는') : h('span', {class:'ab' + (a.opt ? ' opt' : '')}, a.t, a.opt ? ' (선택)' : '', a.sup ? h('sup', {}, a.sup) : null)])))));
+// 단계 앞부분에서 캐릭터 이름 찾기 (1~3단어, 원소별 여행자 포함)
+function findWho(words){
+  for (let n = Math.min(3, words.length); n >= 1; n--){
+    const raw = words.slice(0, n).join(' '), key = raw.replace(/[¹²³⁴⁵\d]+$/, '').toLowerCase(), tk = travKo(key);
+    if (tk || NAMEMAP[key]) return {who: tk ? 'Lumine' : NAMEMAP[key], text: tk || nm(NAMEMAP[key]), n, sup: (raw.match(/[¹²³⁴⁵]+$/) || [''])[0]};
+  }
+  return null;
+}
+function parseStep(raw){
+  let s = raw.trim().replace(/^\(([^)]*)$/, '$1'), opt = /^\([^)]*$/.test(raw.trim()), sup = '', pre = '';
+  const mp = s.match(/^([A-Za-z][A-Za-z ]{1,24}):\s+(.*)$/); if (mp && !findWho(mp[1].split(/\s+/))){ pre = rotLabelKo(mp[1]); s = mp[2]; }
+  const mo = s.match(/^\((.*)\)([¹²³⁴⁵\d]?)$/); if (mo){ opt = true; s = mo[1]; sup = mo[2]; }
+  // "카즈하 tEP / 설탕 ED", "산드로네 / 여행자 / 사이노 combo" 처럼 캐릭터 선택지가 / 로 나뉜 단계
+  const parts = s.split(/\s*\/\s*/), groups = [];
+  for (const p of parts){ const f = findWho(p.split(/\s+/)); if (f || !groups.length) groups.push(p); else groups[groups.length - 1] += ' / ' + p; }
+  const one = g => { const w = g.split(/\s+/), f = findWho(w); return {who: f ? f.who : null, whoText: f ? f.text : w[0], sup: f ? f.sup : '', acts: actsKo(w.slice(f ? f.n : 1).join(' '))}; };
+  const alts = groups.map(one);
+  // 이름만 있고 행동이 없는 선택지는 뒤 선택지의 행동을 함께 씀
+  for (let k = alts.length - 2; k >= 0; k--) if (!alts[k].acts.length && alts[k + 1].acts.length) alts[k].shared = true;
+  const main = alts[0];
+  // "산드로네 / 여행자 / 사이노 combo": 이름만 나열하고 행동은 마지막에 한 번 → 한 줄로 합침
+  if (alts.length > 1 && alts.slice(0, -1).every(a => !a.acts.length)){
+    return {who: main.who, whos: alts.map(a => a.who).filter(Boolean), whoText: alts.map(a => a.whoText).join(' / '), sup: alts.map(a => a.sup).join('') + sup, acts: alts[alts.length - 1].acts, opt, pre, alts: [], raw};
+  }
+  return {...main, sup: (main.sup || '') + sup, opt, pre, alts: alts.slice(1), raw};
+}
+function parseRot(text){ return text.split(/\s*>\s*/).filter(Boolean).map(parseStep); }
+function actChips(acts){
+  return acts.map((a, k) => [
+    k && a.k !== 'or' && acts[k - 1].k !== 'or' ? h('span', {class:'ar'}, '→') : null,
+    a.k === 'or' ? h('span', {class:'ar or'}, '또는')
+    : a.k === 'rep' ? h('span', {class:'rep'}, actChips(a.inner), h('b', {}, a.t), a.sup ? h('sup', {}, a.sup) : null)
+    : h('span', {class:'ab k-' + a.k + (a.opt ? ' opt' : '')}, a.t, a.opt ? h('i', {}, ' 선택') : null, a.sup ? h('sup', {}, a.sup) : null)]);
+}
+function rotSteps(steps, notes){
+  // 각주를 번호별로 묶어 해당 단계 아래에 붙인다
+  const nmap = {}; (notes || []).forEach(n => { const k = n.trim()[0]; const key = '¹²³⁴⁵'.indexOf(k) >= 0 ? '¹²³⁴⁵'.indexOf(k) + 1 : +k; (nmap[key] = nmap[key] || []).push(n.trim().slice(1).trim()); });
+  const used = new Set();
+  const supsOf = st => [...((st.sup || '') + st.acts.map(a => (a.sup || '') + (a.inner || []).map(b => b.sup || '').join('')).join(''))].map(c => SUP.indexOf(c) >= 0 ? SUP.indexOf(c) + 1 : +c).filter(Boolean);
+  const rows = steps.map((st, i) => {
+    const sn = [...new Set(supsOf(st))].filter(k => nmap[k]); sn.forEach(k => used.add(k));
+    const isMain = i === steps.length - 1 || st.acts.some(a => a.k === 'c');
+    return h('li', {class:(st.opt ? 'opt' : '') + (isMain ? ' main' : '')},
+      h('span', {class:'rn'}, i + 1),
+      h('div', {class:'rbody'},
+        h('div', {class:'rline'},
+          h('span', {class:'rwho'}, (st.whos || (st.who ? [st.who] : [])).map(w => mini(w)), st.whoText, st.sup ? h('sup', {}, st.sup) : null),
+          st.pre ? h('span', {class:'tag'}, st.pre) : null, st.opt ? h('span', {class:'tag'}, '선택') : null,
+          h('span', {class:'racts'}, st.acts.length ? actChips(st.acts) : h('span', {class:'ab k-m'}, '교체만'))),
+        st.alts.map(a => h('div', {class:'rline alt'}, h('span', {class:'ar or'}, '또는'), h('span', {class:'rwho'}, a.who ? mini(a.who) : null, a.whoText), h('span', {class:'racts'}, actChips(a.acts.length ? a.acts : st.acts)))),
+        sn.map(k => nmap[k].map(t => h('div', {class:'rnote'}, h('sup', {}, SUP[k - 1] || k), ' ', t)))));
+  });
+  const rest = Object.keys(nmap).filter(k => !used.has(+k)).flatMap(k => nmap[k].map(t => h('div', {class:'rnote'}, h('sup', {}, SUP[k - 1] || k), ' ', t)));
+  return [h('ol', {class:'rsteps'}, rows), rest.length ? h('div', {class:'rrest'}, rest) : null];
 }
 function rotationView(id, opt){
   const rots = opt && opt.rots && opt.rots.length ? opt.rots : null, basic = ROTB[id], old = !ROTB[id] && ROT[id];
-  const legend = h('p', {class:'rlegend'}, '스킬 = 원소전투 스킬 · 폭발 = 원소폭발 · 짧게/길게 = 버튼을 짧게/길게 누름 · 대시 = 동작을 끊고 대시 · (선택) = 상황에 따라');
+  const vi = rots ? Math.min(S.rv || 0, rots.length - 1) : 0, r = rots && rots[vi];
   return h('section', {class:'box rot'},
-    h('h3', {}, '사이클'),
+    h('div', {class:'rhead'}, h('h3', {}, '사이클'),
+      h('details', {class:'legend'}, h('summary', {}, '표기 설명'), h('div', {class:'lg'},
+        h('span', {class:'ab k-e'}, '스킬'), ' 원소전투 스킬 ', h('span', {class:'ab k-q'}, '폭발'), ' 원소폭발 ', h('span', {class:'ab k-a'}, '일반 공격 3타'), ' 공격 ',
+        h('span', {class:'ab k-m'}, '대시'), ' 동작 끊기·이동 ', h('span', {class:'ab k-c'}, '주력 콤보'), ' 필드 딜러 콤보(아래 기본 사이클 참고) ', h('span', {class:'ab opt'}, '폭발', h('i', {}, ' 선택')), ' 상황에 따라 · 작은 숫자 = 아래 설명'))),
     rots ? h('div', {class:'rblock'},
-      h('h4', {}, '이 파티 사이클', h('span', {class:'tag'}, 'KQM 예시')),
-      rots.map(r => h('div', {class:'rv'},
-        r.label ? h('div', {class:'rvl'}, rotLabelKo(r.label.replace(/^\((.*)\)$/, '$1'))) : null,
-        rotSteps(parseRot(r.text)),
-        r.notes && r.notes.length ? h('ul', {class:'rnotes'}, r.notes.map(n => h('li', {}, n))) : null,
-        h('details', {class:'raw'}, h('summary', {}, '원문 표기'), h('code', {}, r.text)))),
-      legend) : null,
-    old ? h('div', {class:'rblock'}, h('h4', {}, `${nm(id)} 팀 예시`, h('span', {class:'tag'}, 'KQM')), old.note ? h('p', {class:'rnote'}, old.note) : null,
-      h('ol', {class:'rsteps'}, old.steps.map(st => h('li', {}, h('span', {class:'rwho'}, mini(st[0]), nm(st[0])),
-        h('span', {class:'racts'}, st.slice(1).map((a, k) => [k ? h('span', {class:'ar'}, '→') : null, typeof a === 'object' ? h('span', {class:'ab'}, `(${a.a.map(b => (ACT[b] || [b])[0]).join(' → ')}) ×${a.r}`) : h('span', {class:'ab'}, (ACT[a] || [a])[0])])))))) : null,
+      h('div', {class:'rvtabs'}, h('span', {class:'rvt-l'}, '이 파티 사이클'), h('span', {class:'tag'}, 'KQM 예시'),
+        rots.length > 1 ? rots.map((x, k) => h('button', {class:'rvt' + (k === vi ? ' on' : ''), 'aria-pressed':String(k === vi), onclick:() => { S.rv = k; render(); }}, x.label ? rotLabelKo(x.label.replace(/^\((.*)\)$/, '$1')) : `방법 ${k + 1}`)) : null),
+      rotSteps(parseRot(r.text), r.notes),
+      h('details', {class:'raw'}, h('summary', {}, '원문 표기 보기'), h('code', {}, r.text))) : null,
+    old ? h('div', {class:'rblock'}, h('div', {class:'rvtabs'}, h('span', {class:'rvt-l'}, `${nm(id)} 팀 예시`), h('span', {class:'tag'}, 'KQM')), old.note ? h('p', {class:'rnote0'}, old.note) : null,
+      h('ol', {class:'rsteps'}, old.steps.map((st, i) => h('li', {}, h('span', {class:'rn'}, i + 1), h('div', {class:'rbody'}, h('div', {class:'rline'}, h('span', {class:'rwho'}, mini(st[0]), nm(st[0])),
+        h('span', {class:'racts'}, st.slice(1).map((a, k) => [k ? h('span', {class:'ar'}, '→') : null, typeof a === 'object' ? h('span', {class:'rep'}, a.a.map(b => (ACT[b] || [b])[0]).join(' → '), h('b', {}, `× ${a.r}`)) : h('span', {class:'ab'}, (ACT[a] || [a])[0])])))))))) : null,
     basic ? h('div', {class:'rblock'},
-      h('h4', {}, `${nm(id)} 기본 사이클`, h('span', {class:'hint'}, '어느 파티에서나 쓰는 순서')),
+      h('div', {class:'rvtabs'}, h('span', {class:'rvt-l'}, `${nm(id)} 기본 사이클`), h('span', {class:'hint'}, '어느 파티에서나 쓰는 순서')),
       basic.map(b => h('div', {class:'rv'}, h('div', {class:'rvl'}, b.title, ' ', h('span', {class:'tag'}, b.src)),
-        h('ol', {class:'bsteps'}, b.steps.map(x => h('li', {}, x)))))) : null,
+        h('ol', {class:'bsteps'}, b.steps.map((x, i) => h('li', {}, h('span', {class:'rn'}, i + 1), h('span', {}, x))))))) : null,
     !rots && !basic && !old ? h('p', {class:'vl'}, '출처에서 이 캐릭터의 사이클을 찾지 못했습니다 (알 수 없음).') : null,
-    !rots && basic && MULTI[id] ? h('p', {class:'hint'}, '이 파티의 팀별 사이클은 출처에 없어서 기본 사이클만 보여줍니다.') : null);
+    !rots && basic ? h('p', {class:'hint'}, '이 파티의 팀별 사이클은 출처에 없어서 기본 사이클만 보여줍니다.') : null);
 }
 const mainOf = ids => ids.find(id => /메인\s?딜러|필드 [^/]*딜러|필드 딜러/.test((BUILDS[id] || {}).role || '') && !/오프필드/.test((BUILDS[id] || {}).role || ''))
   || ids.find(id => /딜러/.test((BUILDS[id] || {}).role || '') && !/서포터|오프필드|서브/.test((BUILDS[id] || {}).role || '')) || ids[0];
